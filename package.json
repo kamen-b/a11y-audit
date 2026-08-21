@@ -1,0 +1,23 @@
+{
+  "name": "a11y-audit",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "audit:lighthouse": "node scripts/lighthouse.mjs",
+    "audit:axe": "node scripts/axe.mjs",
+    "audit:keyboard": "node scripts/keyboard.mjs",
+    "audit:controls": "node scripts/control-inventory.mjs",
+    "auth:save": "node scripts/save-auth.mjs",
+    "audit:axe-auth": "node scripts/axe-auth.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "lighthouse": "^13.4.1"
+  }
+}
