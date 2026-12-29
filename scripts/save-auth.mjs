@@ -2,10 +2,27 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 
-const authDir = "auth";
-const authFile = path.join(authDir, "abv.json");
+const args = process.argv.slice(2);
 
-await fs.mkdir(authDir, {
+const url = args.find((arg) => !arg.startsWith("--"));
+
+const outputArg = args.find((arg) => arg.startsWith("--output="));
+
+if (!url || !/^https?:\/\//.test(url) || !URL.canParse(url)) {
+  console.error(
+    "Usage: node scripts/save-auth.mjs <login-url> [--output=path]",
+  );
+
+  console.error('Example: npm run auth:save -- "https://example.com/login"');
+
+  process.exit(1);
+}
+
+const authFile = outputArg
+  ? outputArg.slice("--output=".length)
+  : path.join("auth", `${new URL(url).hostname}.json`);
+
+await fs.mkdir(path.dirname(authFile), {
   recursive: true,
 });
 
@@ -22,17 +39,17 @@ const context = await browser.newContext({
 
 const page = await context.newPage();
 
-console.log("Opening ABV login...");
+console.log(`Opening ${url}...`);
 
-await page.goto("https://www.abv.bg", {
+await page.goto(url, {
   waitUntil: "domcontentloaded",
   timeout: 30_000,
 });
 
 console.log(`
-Log into ABV manually in the opened browser.
+Log in manually in the opened browser.
 
-When you have reached the authenticated mailbox,
+When you can see the page you want to test,
 come back to this terminal and press ENTER.
 `);
 

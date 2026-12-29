@@ -28,14 +28,14 @@ Results are saved in `audits/`.
 
 ### Pages behind a login
 
-`scripts/save-auth.mjs` opens a browser, lets you log in by hand and saves the session. It's currently set up for one site, so change the URL and file name in the script first.
+`auth:save` opens a browser, lets you log in by hand and saves the session to `auth/<site>.json`.
 
 ```bash
-npm run auth:save
-npm run audit:axe-auth -- "https://example.com/account" --auth="auth/your-file.json"
+npm run auth:save -- "https://example.com/login"
+npm run audit:axe-auth -- "https://example.com/account" --auth="auth/example.com.json"
 ```
 
-The saved file works like a password: anyone who has it may be able to use your session. `auth/` is in `.gitignore`, so keep it there. Only test accounts and sites you're allowed to test.
+The saved file works like a password: anyone who has it may be able to use your session. `auth/` is in `.gitignore`, so keep saved sessions there. Only test accounts and sites you're allowed to test.
 
 ## What it can't do
 

@@ -31,7 +31,7 @@ if (!url) {
 if (!authFile) {
   console.error("Missing required --auth=path argument.");
 
-  console.error('Example: --auth="auth/abv.json"');
+  console.error('Example: --auth="auth/example.com.json"');
 
   process.exit(1);
 }
