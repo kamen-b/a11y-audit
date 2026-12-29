@@ -1,19 +1,18 @@
 # a11y-audit
 
-A small accessibility auditing toolkit built around Playwright, axe-core and Lighthouse.
+A small toolkit for testing web pages the way people actually use them, including people who don't use a mouse. It's built around Playwright, axe-core and Lighthouse.
 
-It combines automated checks with keyboard-navigation inspection and interactive-control inventory to help identify accessibility issues that scanners alone often miss.
+Scanners are good at finding problems in the markup. Many serious ones only show up when you use the page: hidden keyboard stops, dialogs you can't close, focus that disappears, or controls that only work with a mouse.
 
-## What it includes
+## What it does
 
-- axe-core accessibility scans
-- Lighthouse accessibility reports
-- keyboard navigation tracing
-- focus indicator inspection
-- interactive control inventory
-- authenticated SPA auditing support
+- **axe-core scans** and **Lighthouse accessibility reports**
+- **Keyboard tracing:** records what happens as you move through a page with the Tab key
+- **Focus inspection:** checks for a focus indicator on each stop
+- **Control inventory:** lists interactive elements and possible gaps in the Tab order
+- **Pages behind a login:** can reuse a saved browser session
 
-## Example usage
+## Use it
 
 ```bash
 npm install
@@ -25,28 +24,27 @@ npm run audit:keyboard -- "https://example.com"
 npm run audit:controls -- "https://example.com"
 ```
 
-## Important
+Results are saved in `audits/`.
 
-Automated accessibility tools do not determine WCAG conformance.
+### Pages behind a login
 
-Results should be combined with manual testing, including keyboard navigation, focus management and assistive-technology testing.
+`scripts/save-auth.mjs` opens a browser, lets you log in by hand and saves the session. It's currently set up for one site, so change the URL and file name in the script first.
 
-## About
+```bash
+npm run auth:save
+npm run audit:axe-auth -- "https://example.com/account" --auth="auth/your-file.json"
+```
 
-Built by Klamiq as part of our accessibility audit and remediation workflow.
+The saved file works like a password: anyone who has it may be able to use your session. `auth/` is in `.gitignore`, so keep it there. Only test accounts and sites you're allowed to test.
 
-https://klamiq.com
+## What it can't do
 
-**“Why this exists”**
+No tool can tell you that a site is accessible or meets WCAG. You still need to test by hand, with a keyboard and a screen reader, and ideally with people who rely on them.
 
-> Most accessibility scanners find markup-level problems well, but many serious UX failures only appear during real interaction — for example hidden keyboard stops, inaccessible overlays, broken focus management or mouse-only controls.
+## Why I made it
 
-## Feedback
+Some of my friends have impaired vision, so accessibility is a personal cause for me. I started this in 2025 and published it in 2026. There's more about it on [my site](https://www.klamiq.com/projects/a11y-audit).
 
-Feel free to try the toolkit and use it in your own accessibility testing.
+Bug reports, ideas and pull requests are welcome.
 
-We’re actively improving and expanding its capabilities, so feedback, bug reports, and suggestions are very welcome.
-
-You can reach us at **kamen@klamiq.com**.
-
-Issues and pull requests are also welcome.
+Kamen Boev
